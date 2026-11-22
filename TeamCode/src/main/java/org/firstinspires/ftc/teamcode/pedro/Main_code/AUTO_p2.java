@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import static com.pedropathing.api.Paths.*;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
@@ -112,23 +113,78 @@ public class AUTO_p2 extends OpMode{
                 .setDone(() -> true);
     }
 
+    private Command closeFlowerRamp(){
+        return new CommandBuilder()
+                .setStart(() -> intake.flower_gate("close"))
+                .setDone(() -> true);
+    }
+
 
     private Command autoRoutine() {
         return sequential(
-                delay(1),
+                delay(5),
                 shoot(),
                 follow(follower,path1()),
-                follow(follower,path2()),
                 shoot(),
                 FlowerRamp(),
+                follow(follower,path2()),
                 follow(follower,path3()),
-                shoot(),
-                delay(4),
-                follow(follower, path4()),
+                parallel(
+                        shoot(),
+                        closeFlowerRamp()
+                ),
+                parallel(
+                        FlowerRamp(),
+                        follow(follower,path4())
+                ),
                 follow(follower,path5()),
                 shoot(),
                 follow(follower,end())
 
         );
+    }
+
+    @Override
+    public void init() {
+        follower = Constants.create(hardwareMap);
+        follower.setPose(startPose);
+        Scheduler.reset();
+        follower.update();
+
+        turret.intt(hardwareMap,"sfm","bfm","hm");
+        intake.intt(hardwareMap,"dss","css","im","is");
+        gate.intt(hardwareMap,"gs","lfs","rfs");
+
+        pose_source Position = new pose_source();
+        Position.init(hardwareMap, startPose.x(), startPose.y(), startPose.heading());
+        turret.setPoseSource(Position);
+
+
+    }
+
+    @Override
+    public void start() {
+        schedule(autoRoutine());
+        intake.set_ball_munber(4);
+        turret.start_tracking();
+
+
+    }
+
+    @Override
+    public void loop() {
+        follower.update();
+        turret.start_tracking();
+        intake.run();
+
+        Scheduler.execute();
+
+    }
+
+    @Override
+    public void stop() {
+        // SAVE ENDING POSE so TeleOp knows where Auto left the robot!
+        intake.flower_gate("close");
+        OpModeStorage.autonomousEndPose = follower.pose();
     }
 }

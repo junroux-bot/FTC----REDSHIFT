@@ -33,7 +33,9 @@ public class test extends OpMode {
         }
 
         if (currentRB && !lastrightB){
-            center.shooter_gate();
+            center.shooter_gate(true);
+        }else {
+            center.shooter_gate(false);
         }
 
         lastX = currentX;
@@ -43,6 +45,7 @@ public class test extends OpMode {
         telemetry.addData("state",flower.getFlower_state());
 
         flower.Update_time(getRuntime());
+
 
 
 
