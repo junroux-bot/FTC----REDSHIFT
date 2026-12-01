@@ -17,7 +17,6 @@ public class turret_tuning extends OpMode {
     @Override
     public void init() {
         turret.intt(hardwareMap,"sfm","bfm","hm");
-        turret.setup("red");
         base.init(hardwareMap,"fl","bl","fr","br");
         pose.init(hardwareMap,56,8,1.5708);
         turret.setPoseSource(pose);
