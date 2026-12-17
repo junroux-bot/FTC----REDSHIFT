@@ -34,9 +34,9 @@ public class centerControl {
 
     public void shooter_gate(boolean mode){
         if(mode ==true){
-            gate.setPosition(0.25);
+            gate.setPosition(0.4);
         } else if (mode == false) {
-            gate.setPosition(0.0);
+            gate.setPosition(0.15);
         }
     }
 
