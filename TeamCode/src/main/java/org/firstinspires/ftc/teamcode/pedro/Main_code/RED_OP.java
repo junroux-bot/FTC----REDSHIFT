@@ -23,7 +23,7 @@ public class RED_OP extends OpMode {
         imu.Reset_imu();
         limelight.camera_init(hardwareMap,"limelight",8);
         limelight.start();
-        intake.intt(hardwareMap,"distance sensor","Color sensor","intake motor","Intake Servo");
+        intake.intt(hardwareMap,"ds","im","Intake Servo");
         intake.set_ball_munber(4);
         flower.intt(hardwareMap,"lfs","rfs","fg");
         center.intt(hardwareMap,"g","lfg","rfg");

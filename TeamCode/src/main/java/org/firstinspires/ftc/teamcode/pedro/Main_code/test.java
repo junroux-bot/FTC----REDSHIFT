@@ -7,47 +7,38 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 public class test extends OpMode {
     flower flower = new flower();
     centerControl center = new centerControl();
+    Intake intake = new Intake();
 
-    private boolean lastX = false;
-    private boolean lastrightB = false;
-    private boolean lastY = false;
+    boolean test=false;
 
     @Override
     public void init() {
-        flower.intt(hardwareMap,"lfs","rfs","fg");
-        center.intt(hardwareMap,"g","lfg","rfg");
+        intake.intt(hardwareMap,"ds","im","framp");
+        center.intt(hardwareMap,"gs","lfg","rfg");
+        intake.set_ball_munber(0);
+        center.shooter_gate(false);
 
     }
 
     @Override
     public void loop() {
-        boolean currentX= gamepad1.x;
-        boolean currentY= gamepad1.y;
-        boolean currentRB= gamepad1.right_bumper;
-        if(currentX && !lastX){
-            flower.Run_flower(getRuntime());
+        if (gamepad1.aWasPressed()){
+            test=true;
+        }
+        if (test==true){
+            intake.run();
         }
 
-        if(currentY && !lastY){
-            center.flower_gate();
+        if (gamepad1.bWasPressed()){
+            test=false;
+            intake.intake("stop");
         }
 
-        if (currentRB && !lastrightB){
-            center.shooter_gate(true);
-        }else {
-            center.shooter_gate(false);
+        if (gamepad1.left_bumper){
+            intake.reset();
         }
 
-        lastX = currentX;
-        lastY =currentY;
-        lastrightB =currentRB;
-
-        telemetry.addData("state",flower.getFlower_state());
-
-        flower.Update_time(getRuntime());
-
-
-
+        telemetry.addData("ball mun",intake.getMun_ball());
 
     }
 }

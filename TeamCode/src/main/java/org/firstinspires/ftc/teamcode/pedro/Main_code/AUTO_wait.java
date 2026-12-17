@@ -107,7 +107,7 @@ public class AUTO_wait extends OpMode {
         follower.update();
 
         turret.intt(hardwareMap,"sfm","bfm","hm");
-        intake.intt(hardwareMap,"dss","css","im","is");
+        intake.intt(hardwareMap,"dss","im","is");
         gate.intt(hardwareMap,"gs","lfs","rfs");
 
         pose_source Position = new pose_source();
