@@ -58,11 +58,11 @@ public class flywheel_tuner extends OpMode {
 
         if (gamepad1.yWasPressed()) {
             B_LowVelocity += 10;
-            if (B_curTargetVelocity != B_highVelocity) B_curTargetVelocity = B_LowVelocity;
+            B_curTargetVelocity = B_LowVelocity;
         }
         if (gamepad1.aWasPressed()) {
             B_LowVelocity -= 10;
-            if (B_curTargetVelocity != B_highVelocity) B_curTargetVelocity = B_LowVelocity;
+            B_curTargetVelocity = B_LowVelocity;
         }
 
         if (gamepad1.dpadUpWasPressed()) {
@@ -113,15 +113,5 @@ public class flywheel_tuner extends OpMode {
             intake.setPower(0);
         }
 
-        if (gamepad1.bWasPressed()) {
-            test_run = !test_run; // Toggle test state
-            if (test_run) {
-                curTargetVelocity = highVelocity;
-                B_curTargetVelocity = B_highVelocity;
-            } else {
-                curTargetVelocity = lowVelocity;
-                B_curTargetVelocity = B_LowVelocity;
-            }
-        }
     }
 }

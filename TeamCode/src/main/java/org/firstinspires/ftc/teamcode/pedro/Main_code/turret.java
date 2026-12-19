@@ -19,6 +19,11 @@ public class turret {
     private double angleTolerance =0.2;
     private double MAX_POWER = 0.6;
     private double power =0;
+    public double dis;
+    double xoffset = 0;
+    double yoffset = 0;
+    double angleToTarget = 0;
+    double distanceToTarget = 0;
 
 
     private final ElapsedTime trackingTimer = new ElapsedTime();
@@ -26,12 +31,12 @@ public class turret {
     public void intt(HardwareMap hwmap,String SmallFlywheel_Motor,String BigFlyWheel_Motor,String Heading_Motor){
         small_M=hwmap.get(DcMotorEx.class,SmallFlywheel_Motor);
         small_M.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        PIDFCoefficients S_PIDfCoefficients = new PIDFCoefficients(0,0,0,0);
+        PIDFCoefficients S_PIDfCoefficients = new PIDFCoefficients(35,0,0,13.5);
         small_M.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, S_PIDfCoefficients);
 
         big_M=hwmap.get(DcMotorEx.class,BigFlyWheel_Motor);
         big_M.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        PIDFCoefficients B_PIDFCoefficients = new PIDFCoefficients(0,0,0,0);
+        PIDFCoefficients B_PIDFCoefficients = new PIDFCoefficients(35,0,0,13.5);
         big_M.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,B_PIDFCoefficients);
 
         heading_M=hwmap.get(DcMotorEx.class,Heading_Motor);
@@ -74,10 +79,10 @@ public class turret {
         double blueUP_Y = 84;
         double blueDown_Y = 56;*/
 
-        double xoffset = 0;
-        double yoffset = 0;
-        double angleToTarget = 0;
-        double distanceToTarget = 0;
+         xoffset = 0;
+         yoffset = 0;
+         angleToTarget = 0;
+         distanceToTarget = 0;
 
         if (robotPosition.y() > 70.75) {
             xoffset = X - robotPosition.x();
@@ -91,21 +96,6 @@ public class turret {
             distanceToTarget = Math.hypot(xoffset, yoffset);
         }
 
-         /*else if ("blue".equalsIgnoreCase(team)) {
-            if (robotPosition.y() > 70.75) {
-                xoffset = Blue_X - robotPosition.x();
-                yoffset = blueUP_Y - robotPosition.y();
-                angleToTarget = Math.atan2(yoffset, xoffset);
-                distanceToTarget = Math.hypot(xoffset, yoffset);
-
-            } else if (robotPosition.y() < 70.75) {
-                xoffset = Blue_X - robotPosition.x();
-                yoffset = blueDown_Y - robotPosition.y();
-                angleToTarget = Math.atan2(yoffset, xoffset);
-                distanceToTarget = Math.hypot(xoffset, yoffset);
-            }
-        }*/
-
         if (radians) {
             return angleToTarget;
         } else if (!radians) {
@@ -114,11 +104,20 @@ public class turret {
         return 0.0;
     }
 
+    private double getdis(){
+        double sdis;
+        double disCm;
+        sdis=Math.hypot(xoffset, yoffset);
+        disCm=sdis*2.5848763250808;
+        return sdis;
+
+    }
+
     public void UpdateVelocity(){
         double Bvelocity;
         double Svelocity;
-        Bvelocity=1+2-getTarget(false);
-        Svelocity=1+2-getTarget(false);
+        Bvelocity = 1326.667 + (0.9 * getdis()) + (0.003333333 * getdis() * getdis());
+        Svelocity=1326.667 + (0.9 * getdis()) + (0.003333333 * getdis() * getdis());
         small_M.setVelocity(Svelocity);
         big_M.setVelocity(Bvelocity);
 

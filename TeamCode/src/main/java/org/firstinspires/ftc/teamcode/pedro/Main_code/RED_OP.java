@@ -21,14 +21,14 @@ public class RED_OP extends OpMode {
         drive.init(hardwareMap,"fl","bl","fr","br");
         imu.intt(hardwareMap);
         imu.Reset_imu();
-        limelight.camera_init(hardwareMap,"limelight",8);
         limelight.start();
-        intake.intt(hardwareMap,"ds","im","Intake Servo");
+        intake.intt(hardwareMap,"ds","im","framp");
         intake.set_ball_munber(4);
         flower.intt(hardwareMap,"lfs","rfs","fg");
-        center.intt(hardwareMap,"g","lfg","rfg");
-        turret.intt(hardwareMap,"sfm","bfm","hm");
-        Position.init(hardwareMap,OpModeStorage.autonomousEndPose.x(),OpModeStorage.autonomousEndPose.y(),OpModeStorage.autonomousEndPose.heading());
+        center.intt(hardwareMap,"gs","lfg","rfg");
+        turret.intt(hardwareMap,"Small_motor","Big_motor","hm");
+        //Position.init(hardwareMap,OpModeStorage.autonomousEndPose.x(),OpModeStorage.autonomousEndPose.y(),OpModeStorage.autonomousEndPose.heading());
+        Position.init(hardwareMap,94.75,22.75,1.5708);
         Position.update();
         turret.setPoseSource(Position);
 

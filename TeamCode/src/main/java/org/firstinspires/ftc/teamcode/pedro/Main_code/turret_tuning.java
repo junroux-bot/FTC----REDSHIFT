@@ -46,6 +46,11 @@ public class turret_tuning extends OpMode {
             turret.setKD(turret.getKD()-tuneSizes[stepIndex]);
         }
 
+        if(gamepad1.right_trigger_pressed){
+            turret.start_tracking();
+            turret.UpdateVelocity();
+        }
+
         telemetry.addData("size",stepIndex);
         telemetry.addData("kp",turret.getkP());
         telemetry.addData("kD",turret.getKD());

@@ -58,7 +58,7 @@ public class Intake {
                     ballDetected = false;
                 }
             } else {
-                if (Intake_Motor.getCurrent(CurrentUnit.MILLIAMPS) > 6000 && !ballDetected) {
+                if (Intake_Motor.getCurrent(CurrentUnit.MILLIAMPS) > 7000 && !ballDetected) {
                     ballDetected = true;
                     mun_ball += 1;
                 } else {

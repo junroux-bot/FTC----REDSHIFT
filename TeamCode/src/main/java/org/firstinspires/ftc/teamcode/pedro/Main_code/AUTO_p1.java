@@ -142,9 +142,9 @@ public class AUTO_p1 extends OpMode {
         Scheduler.reset();
         follower.update();
 
-        turret.intt(hardwareMap,"sfm","bfm","hm");
-        intake.intt(hardwareMap,"dss","im","is");
-        gate.intt(hardwareMap,"gs","lfs","rfs");
+        turret.intt(hardwareMap,"Small_motor","Big_motor","hm");
+        intake.intt(hardwareMap,"ds","im","framp");
+        gate.intt(hardwareMap,"gs","lfg","rfg");
 
         pose_source Position = new pose_source();
         Position.init(hardwareMap, startPose.x(), startPose.y(), startPose.heading());
