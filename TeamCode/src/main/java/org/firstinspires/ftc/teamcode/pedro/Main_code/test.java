@@ -9,12 +9,15 @@ public class test extends OpMode {
     centerControl center = new centerControl();
     Intake intake = new Intake();
 
+    Motor_Setup drive = new Motor_Setup();
+
     boolean test=false;
 
     @Override
     public void init() {
         intake.intt(hardwareMap,"ds","im","framp");
         center.intt(hardwareMap,"gs","lfg","rfg");
+        drive.init(hardwareMap,"fl","bl","fr","br");
         intake.set_ball_munber(0);
         center.shooter_gate(false);
 
@@ -22,6 +25,8 @@ public class test extends OpMode {
 
     @Override
     public void loop() {
+
+        drive.drive(-gamepad1.left_stick_y,gamepad1.left_stick_x,gamepad1.right_stick_x);
         if (gamepad1.aWasPressed()){
             test=true;
         }

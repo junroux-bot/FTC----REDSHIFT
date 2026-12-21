@@ -18,7 +18,7 @@ public class turret_tuning extends OpMode {
     public void init() {
         turret.intt(hardwareMap,"Small_motor","Big_motor","hm");
         base.init(hardwareMap,"fl","bl","fr","br");
-        pose.init(hardwareMap,94.75,22.75,1.5708);
+        pose.init(hardwareMap,57.75,22.75,1.5708);
         turret.setPoseSource(pose);
 
 
@@ -54,6 +54,9 @@ public class turret_tuning extends OpMode {
         telemetry.addData("size",stepIndex);
         telemetry.addData("kp",turret.getkP());
         telemetry.addData("kD",turret.getKD());
+        telemetry.addData("vdelocity",turret.getVelocity());
+        telemetry.addData("angle to target",Math.toDegrees(turret.getTarget(true)));
+        telemetry.addData("cur angle",turret.getCurrentDegrees());
         pose.update();
 
     }

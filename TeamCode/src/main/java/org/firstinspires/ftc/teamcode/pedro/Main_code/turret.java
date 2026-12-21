@@ -68,7 +68,7 @@ public class turret {
         trackingTimer.reset();
     }
 
-    private double getTarget (boolean radians){
+    public double getTarget (boolean radians){
         robotPosition.update();
 
         double X = 58;
@@ -109,8 +109,12 @@ public class turret {
         double disCm;
         sdis=Math.hypot(xoffset, yoffset);
         disCm=sdis*2.5848763250808;
-        return sdis;
+        return disCm;
 
+    }
+
+    public double getVelocity(){
+        return heading_M.getVelocity();
     }
 
     public void UpdateVelocity(){
@@ -123,6 +127,13 @@ public class turret {
 
     }
 
+    public double getCurrentDegrees() {
+        if (heading_M == null) return 0.0;
+
+        double heading = heading_M.getCurrentPosition();
+        //double currentDegrees = (heading / 2150.8) * 360.0;//312rpm
+        return (heading / 1534.4) * 360.0; // 435 RPM with 4:1 gear ratio
+    }
     public void start_tracking() {
         if (robotPosition == null) {
             return;
@@ -130,11 +141,12 @@ public class turret {
 
         double deltaTime = trackingTimer.seconds();
         trackingTimer.reset();
+
+        double currentDegrees = getCurrentDegrees();
         double error =getTarget(true)-robotPosition.heading();
-        final double M_limit =175;
-        final double MIN_limit =-175;
-        double heading =heading_M.getCurrentPosition();
-        double currentDegrees = (heading/ 103.8) * 360.0;
+        final double M_limit =180;
+        final double MIN_limit =-180;
+
 
         if (error > Math.PI){error -= 2 * Math.PI;}
         if (error < -Math.PI){error += 2 * Math.PI;}
