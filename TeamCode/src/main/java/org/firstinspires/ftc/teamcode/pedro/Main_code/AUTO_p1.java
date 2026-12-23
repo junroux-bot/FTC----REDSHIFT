@@ -84,7 +84,7 @@ public class AUTO_p1 extends OpMode {
         return new CommandBuilder()
                 .setStart(() -> {
                     intake.setOveride(true);
-                    intake.intake("run");
+                    intake.intake(true);
                 })
                 .setDone(() -> true);
     }
@@ -92,7 +92,7 @@ public class AUTO_p1 extends OpMode {
     private Command stopintake(){
         return new CommandBuilder()
                 .setStart(() -> {
-                    intake.intake("stop");
+                    intake.intake(false);
                     intake.setOveride(false);
                 })
                 .setDone(() -> true);
@@ -111,7 +111,7 @@ public class AUTO_p1 extends OpMode {
 
     private Command FlowerRamp(){
         return new CommandBuilder()
-                .setStart(() -> intake.flower_gate("open"))
+                .setStart(() -> intake.flower_gate(true))
                 .setDone(() -> true);
     }
 
@@ -175,7 +175,7 @@ public class AUTO_p1 extends OpMode {
     @Override
     public void stop() {
         // SAVE ENDING POSE so TeleOp knows where Auto left the robot!
-        intake.flower_gate("close");
+        intake.flower_gate(false);
         OpModeStorage.autonomousEndPose = follower.pose();
     }
 }

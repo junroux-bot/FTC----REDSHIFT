@@ -178,7 +178,7 @@ public class turret {
     public void shoot (Intake intake,centerControl centerControl){
             centerControl.shooter_gate(true);
             intake.setOveride(true);
-            intake.intake("run");
+            intake.intake(true);
     }
 
 }

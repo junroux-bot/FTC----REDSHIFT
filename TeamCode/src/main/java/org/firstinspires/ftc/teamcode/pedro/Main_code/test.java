@@ -36,7 +36,7 @@ public class test extends OpMode {
 
         if (gamepad1.bWasPressed()){
             test=false;
-            intake.intake("stop");
+            intake.intake(false);
         }
 
         if (gamepad1.left_bumper){

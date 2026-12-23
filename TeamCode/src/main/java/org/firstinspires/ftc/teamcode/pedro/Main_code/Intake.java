@@ -11,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 public class Intake {
-    private DcMotorEx Intake_Motor;
+    private DcMotor Intake_Motor;
     private DistanceSensor Intake_DistanceSensor;
     private Servo Intake_servo;
     double mun_ball;
@@ -31,10 +31,18 @@ public class Intake {
     private double GetDistance(){
         return Intake_DistanceSensor.getDistance(DistanceUnit.MM);
     }
-    public void intake(String mode) {
-        if ("run".equalsIgnoreCase(mode)) {
+    public void intake(boolean mode) {
+        if (mode) {
             Intake_Motor.setPower(1.0);
-        } else if ("stop".equalsIgnoreCase(mode)) {
+        } else if (!mode) {
+            Intake_Motor.setPower(0.0);
+        }
+    }
+
+    public void output(boolean mode){
+        if(mode){
+            Intake_Motor.setPower(-1.0);
+        } else if ( !mode) {
             Intake_Motor.setPower(0.0);
         }
     }
@@ -47,21 +55,14 @@ public class Intake {
 
     public void run(){
         if (mun_ball == 4 && !overide) {
-            intake("stop");
+            intake(false);
         } else {
-            intake("run");
-            if (mun_ball < 3) {
+            intake(true);
+            if (mun_ball < 4) {
                 if (GetDistance() <= 94 && !ballDetected) {
                     mun_ball += 1;
                     ballDetected = true;
                 } else if (GetDistance() > 94) {
-                    ballDetected = false;
-                }
-            } else {
-                if (Intake_Motor.getCurrent(CurrentUnit.MILLIAMPS) > 4000 && !ballDetected) {
-                    ballDetected = true;
-                    mun_ball += 1;
-                } else {
                     ballDetected = false;
                 }
             }
@@ -78,10 +79,10 @@ public class Intake {
 
     }
 
-    public void flower_gate(String state) {
-        if ("open".equalsIgnoreCase(state)) {
+    public void flower_gate(boolean state) {
+        if (state) {
             Intake_servo.setPosition(0);
-        } else if ("close".equalsIgnoreCase(state)) {
+        } else if ( !state) {
             Intake_servo.setPosition(0.75);
         }
     }
